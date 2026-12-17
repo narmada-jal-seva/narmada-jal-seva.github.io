@@ -88,6 +88,12 @@ details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:
 .vid{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#12303a;display:grid;place-items:center;color:#cfe3e8;text-align:center;padding:14px;font-size:15px}.vid iframe{width:100%;height:100%;border:0}
 footer{background:var(--deep);color:#cfe0e4;padding:34px 0;font-size:15px}footer a{color:#fff}
 .float{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+/* required fields: a star on the label, and a red outline with a message when something is missing */
+label.req:after{content:" *";color:var(--saffron);font-weight:700}
+.f.bad input,.f.bad select,.f.bad textarea{border-color:#b3261e;background:#fff6f5}
+.f .why{display:none;color:#b3261e;font-size:13.5px;font-weight:600;margin-top:4px}.f.bad .why{display:block}
+.chk.bad span{color:#b3261e}.chk.bad input{outline:2px solid #b3261e}
+.reqnote{font-size:13.5px;color:var(--sub);margin:0 0 10px}
 /* social icons: a slim strip at the very top, and a row in the footer */
 .topbar{background:var(--deep);color:#dbe9ec;font-size:14.5px}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:40px}
@@ -259,21 +265,22 @@ details{transition:border-color .2s,box-shadow .2s}details[open]{border-color:#9
         <div class="f"><label for="qty" data-hi="कितनी बोतलें">How many bottles</label><select id="qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
       </div>
       <div class="row">
-        <div class="f"><label for="name" data-hi="आपका नाम">Your name</label><input id="name" required autocomplete="name"></div>
-        <div class="f"><label for="phone" data-hi="व्हाट्सऐप नंबर">WhatsApp number</label><input id="phone" required inputmode="tel" autocomplete="tel" placeholder="98xxxxxxxx"></div>
+        <div class="f"><label class="req" for="name" data-hi="आपका नाम">Your name</label><input id="name" required autocomplete="name"></div>
+        <div class="f"><label class="req" for="phone" data-hi="व्हाट्सऐप नंबर">WhatsApp number</label><input id="phone" required inputmode="tel" autocomplete="tel" placeholder="98xxxxxxxx"></div>
       </div>
       <div class="f"><label for="sankalp" data-hi="बोतल पर और वीडियो में किसका नाम हो">Name to put on the bottle and say in the video</label><input id="sankalp" placeholder="e.g. Gaurav Kumar and family"></div>
-      <div class="f"><label for="addr" data-hi="पूरा पता">Full address</label><textarea id="addr" rows="2" required autocomplete="street-address"></textarea></div>
+      <div class="f"><label class="req" for="addr" data-hi="पूरा पता">Full address</label><textarea id="addr" rows="2" required autocomplete="street-address"></textarea></div>
       <div class="row">
-        <div class="f"><label for="city" data-hi="शहर">City</label><input id="city" required></div>
-        <div class="f"><label for="state" data-hi="राज्य">State</label><select id="state" required></select></div>
+        <div class="f"><label class="req" for="city" data-hi="शहर">City</label><input id="city" required></div>
+        <div class="f"><label class="req" for="state" data-hi="राज्य">State</label><select id="state" required></select></div>
       </div>
       <div class="row">
-        <div class="f"><label for="pin" data-hi="पिन कोड">PIN code</label><input id="pin" required inputmode="numeric" maxlength="6" pattern="[0-9]{6}"></div>
+        <div class="f"><label class="req" for="pin" data-hi="पिन कोड">PIN code</label><input id="pin" required inputmode="numeric" maxlength="6" pattern="[0-9]{6}"></div>
         <div class="f"><label for="occ" data-hi="किस अवसर के लिए (वैकल्पिक)">Occasion (optional)</label><input id="occ" placeholder="Griha pravesh on 14 Jan"></div>
       </div>
       <label class="chk f"><input type="checkbox" id="video" checked><span data-hi="हाँ, जल भरते समय का वीडियो मुझे व्हाट्सऐप पर भेजें">Yes, send me the video of my jal being filled, on WhatsApp</span></label>
       <label class="chk f"><input type="checkbox" id="agree" required><span data-hi="मैं समझता/समझती हूँ कि यह जल केवल पूजा के लिए है, पीने के लिए नहीं">I understand this jal is for puja use only and is not for drinking</span></label>
+      <p class="reqnote"><span style="color:var(--saffron);font-weight:700">*</span> <span data-hi="ये जानकारी ज़रूरी है">Required</span></p>
       <p id="err" style="color:#b3261e;font-weight:700;display:none"></p>
       <button class="btn" type="submit" data-hi="ऑर्डर की पुष्टि करें">Confirm order</button>
     </form>
@@ -390,10 +397,25 @@ details{transition:border-color .2s,box-shadow .2s}details[open]{border-color:#9
   ['size','qty','state'].forEach(function(i){$(i).addEventListener('change',calc)});
   sizes(); fillSize(); calc();
   /* order: builds the WhatsApp message and the UPI QR; nothing is stored on any server */
-  $('form').addEventListener('submit',function(e){ e.preventDefault(); var need=['name','phone','addr','city','state','pin'], bad=need.filter(function(i){return !$(i).value.trim()});
-    var er=$('err'); er.style.display='none';
-    if(bad.length||!/^[0-9]{6}$/.test($('pin').value.trim())||$('phone').value.replace(/\D/g,'').length<10){ er.textContent=hi?'कृपया नाम, फ़ोन, पूरा पता, राज्य और 6 अंकों का पिन कोड भरें।':'Please fill your name, phone, full address, state and a 6-digit PIN code.'; er.style.display='block'; return; }
-    if(!$('agree').checked){ er.textContent=hi?'कृपया नीचे के बॉक्स पर सही लगाएँ।':'Please tick the box to confirm the jal is for puja use only.'; er.style.display='block'; return; }
+  /* what must be filled in before an order can be made, with the message shown when it is not */
+  var RULES=[
+    ['name',  function(v){return v.replace(/\s/g,'').length>=2}, 'Please enter your name.', 'कृपया अपना नाम लिखें।'],
+    ['phone', function(v){var d=v.replace(/\D/g,''); if(d.length===12&&d.slice(0,2)==='91') d=d.slice(2); if(d.length===11&&d[0]==='0') d=d.slice(1); return /^[6-9]\d{9}$/.test(d)}, 'Please enter a 10-digit mobile number.', 'कृपया 10 अंकों का मोबाइल नंबर लिखें।'],
+    ['addr',  function(v){return v.trim().length>=8}, 'Please enter the full address (house, street, area).', 'कृपया पूरा पता लिखें (मकान, गली, क्षेत्र)।'],
+    ['city',  function(v){return v.trim().length>=2}, 'Please enter the city.', 'कृपया शहर लिखें।'],
+    ['state', function(v){return !!v}, 'Please choose the state.', 'कृपया राज्य चुनें।'],
+    ['pin',   function(v){return /^[1-9]\d{5}$/.test(v.trim())}, 'Please enter the 6-digit PIN code.', 'कृपया 6 अंकों का पिन कोड लिखें।']
+  ];
+  function mark(id,ok,msg){ var box=$(id).closest('.f'), w=box.querySelector('.why'); if(!w){ w=document.createElement('div'); w.className='why'; box.appendChild(w); }
+    box.classList.toggle('bad',!ok); w.textContent=ok?'':msg; }
+  function check(){ var first=null;
+    RULES.forEach(function(r){ var ok=r[1]($(r[0]).value); mark(r[0],ok,hi?r[3]:r[2]); if(!ok&&!first) first=$(r[0]); });
+    var agreed=$('agree').checked; $('agree').closest('.chk').classList.toggle('bad',!agreed); if(!agreed&&!first) first=$('agree');
+    return first; }
+  RULES.forEach(function(r){ ['input','change'].forEach(function(ev){ $(r[0]).addEventListener(ev,function(){ if($(r[0]).closest('.f').classList.contains('bad')) mark(r[0],r[1]($(r[0]).value),hi?r[3]:r[2]); }); }); });
+  $('agree').addEventListener('change',function(){ if(this.checked) this.closest('.chk').classList.remove('bad'); });
+  $('form').addEventListener('submit',function(e){ e.preventDefault(); var er=$('err'), first=check(); er.style.display='none';
+    if(first){ er.textContent=hi?'कृपया लाल रंग में दिखाई गई जानकारी पूरी करें।':'Please complete the items marked in red.'; er.style.display='block'; first.focus(); first.scrollIntoView({behavior:'smooth',block:'center'}); return; }
     var o=quote(), d=new Date(), id='NJ-'+String(d.getFullYear()).slice(2)+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'-'+Math.floor(1000+Math.random()*9000);
     var msg=['Namaste. New order: '+id,'', 'Jal: '+o.z.label+' x '+o.q,'Name: '+$('name').value.trim(),'Phone: '+$('phone').value.trim(),
       'Name for bottle and video: '+($('sankalp').value.trim()||$('name').value.trim()),'Occasion: '+($('occ').value.trim()||'-'),
