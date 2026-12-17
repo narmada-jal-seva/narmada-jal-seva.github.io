@@ -88,6 +88,17 @@ details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:
 .vid{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#12303a;display:grid;place-items:center;color:#cfe3e8;text-align:center;padding:14px;font-size:15px}.vid iframe{width:100%;height:100%;border:0}
 footer{background:var(--deep);color:#cfe0e4;padding:34px 0;font-size:15px}footer a{color:#fff}
 .float{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+/* social icons: a slim strip at the very top, and a row in the footer */
+.topbar{background:var(--deep);color:#dbe9ec;font-size:14.5px}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:40px}
+.topbar a.tel{color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
+.soc{display:flex;align-items:center;gap:10px}
+.soc a{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;transition:transform .15s}
+.soc a:hover{transform:translateY(-2px) scale(1.08)}.soc svg{width:100%;height:100%;display:block}
+.soc.big{gap:14px;margin:14px 0 4px;flex-wrap:wrap}
+.soc.big a{width:auto;height:auto;border-radius:999px;display:inline-flex;gap:9px;padding:7px 16px 7px 8px;background:rgba(255,255,255,.08);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.soc.big a svg{width:30px;height:30px}
+.soc.big a:hover{background:rgba(255,255,255,.16)}
 /* ================= water theme ================= */
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
   background:radial-gradient(ellipse 60% 40% at 20% 30%,rgba(124,192,207,.16),transparent 70%),radial-gradient(ellipse 50% 35% at 80% 60%,rgba(15,76,92,.10),transparent 70%),radial-gradient(ellipse 45% 30% at 50% 90%,rgba(124,192,207,.14),transparent 70%);
@@ -155,6 +166,7 @@ details{transition:border-color .2s,box-shadow .2s}details[open]{border-color:#9
 </style>
 </head>
 <body>
+<div class="topbar"><div class="wrap"><a class="tel" id="topTel"></a><div class="soc" id="socTop"></div></div></div>
 <header><div class="wrap nav">
   <a class="logo" href="#top"><i></i><span id="brand">Narmada Jal Seva</span></a>
   <nav>
@@ -318,7 +330,7 @@ details{transition:border-color .2s,box-shadow .2s}details[open]{border-color:#9
 <footer><div class="wrap">
   <b id="fbrand" style="font:700 20px Fraunces,serif;color:#fff">Narmada Jal Seva</b><br>
   <span id="fbase"></span> · <span id="fphone"></span><br>
-  <span id="social"></span>
+  <div class="soc big" id="socBot"></div>
   <p style="opacity:.75;margin:14px 0 0" data-hi="नर्मदे हर। यह जल केवल पूजा के लिए है, पीने के लिए नहीं।">Narmade Har. This jal is for puja use only, not for drinking.</p>
 </div></footer>
 <a class="btn wa float" id="waFloat" target="_blank" rel="noopener" data-hi="व्हाट्सऐप">WhatsApp</a>
@@ -338,7 +350,17 @@ details{transition:border-color .2s,box-shadow .2s}details[open]{border-color:#9
     document.querySelectorAll('[data-hi]').forEach(function(e){e.innerHTML=hi?e.dataset.hi:e.dataset.en}); paintNames(); sizes(); fillSize(); calc(); capShow(); });
   paintNames();
   $('fbase').textContent=S.baseTown; $('fphone').textContent=S.phoneDisplay;
-  $('social').innerHTML=[S.instagram&&'<a href="'+esc(S.instagram)+'" target="_blank" rel="noopener">Instagram</a>',S.youtube&&'<a href="'+esc(S.youtube)+'" target="_blank" rel="noopener">YouTube</a>'].filter(Boolean).join(' · ');
+  if(S.email){ var em=document.createElement('span'); em.innerHTML=' · <a href="mailto:'+esc(S.email)+'">'+esc(S.email)+'</a>'; $('fphone').after(em); }
+  /* social icons (WhatsApp, Instagram, YouTube): shown in the top strip and in the footer. A link is left out when its address in config.js is empty. */
+  var ICON={
+    wa:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#25D366"/><path fill="#fff" d="M16 6.2a9.7 9.7 0 0 0-8.3 14.8L6.4 25.8l4.9-1.3A9.7 9.7 0 1 0 16 6.2zm0 1.8a7.9 7.9 0 1 1-4.1 14.7l-.3-.2-2.7.7.7-2.6-.2-.3A7.9 7.9 0 0 1 16 8z"/><path fill="#fff" transform="translate(9.6 9.4) scale(.54)" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>',
+    ig:'<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".25" stop-color="#fa7e1e"/><stop offset=".5" stop-color="#d62976"/><stop offset=".75" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><circle cx="16" cy="16" r="16" fill="url(#igg)"/><rect x="8.2" y="8.2" width="15.6" height="15.6" rx="4.6" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="16" cy="16" r="3.7" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="20.6" cy="11.4" r="1.15" fill="#fff"/></svg>',
+    yt:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#FF0000"/><rect x="7" y="10.2" width="18" height="11.6" rx="3.4" fill="#fff"/><path d="M14 13.1v5.8l5-2.9z" fill="#FF0000"/></svg>'
+  };
+  var SOC=[['wa','WhatsApp',wa('Namaste, I want to know about Narmada jal.')],['ig','Instagram',S.instagram],['yt','YouTube',S.youtube]].filter(function(x){return x[2]});
+  $('socTop').innerHTML=SOC.map(function(x){return '<a href="'+esc(x[2])+'" target="_blank" rel="noopener" title="'+x[1]+'" aria-label="'+x[1]+'">'+ICON[x[0]]+'</a>'}).join('');
+  $('socBot').innerHTML=SOC.map(function(x){return '<a href="'+esc(x[2])+'" target="_blank" rel="noopener">'+ICON[x[0]].replace('id="igg"','id="igg2"').replace('url(#igg)','url(#igg2)')+x[1]+'</a>'}).join('');
+  $('topTel').textContent='☎ '+S.phoneDisplay; $('topTel').href='tel:'+S.phoneDisplay.replace(/[^+\d]/g,'');
   $('waFloat').href=wa('Namaste, I want to know about Narmada jal.'); $('callLink').href=wa('Namaste, I would like to talk before ordering. A good time for me is: ');
   /* slideshow: uses photos from config when they exist, painted scenes when they do not */
   var cur=0; S.slides.forEach(function(s,i){ var d=document.createElement('div'); d.className='slide s'+(i%3)+(i?'':' on'); $('slides').appendChild(d);

@@ -10,16 +10,16 @@ window.SITE = {
   baseTown: "Omkareshwar / Sanawad, Madhya Pradesh",
 
   // WhatsApp number that receives orders: country code + number, digits only (no +, no spaces)
-  whatsapp: "919999999999",               // REPLACE
-  phoneDisplay: "+91 99999 99999",        // REPLACE
-  email: "",                              // optional
+  whatsapp: "917354547757",
+  phoneDisplay: "+91 73545 47757",
+  email: "narmadajalseva@gmail.com",
 
   // UPI details for the payment QR. Use a business/merchant UPI id in the account holder's name.
   upiId: "yourname@upi",                  // REPLACE
   upiPayeeName: "Narmada Jal Seva",       // REPLACE with the exact account-holder name
 
-  instagram: "",                          // e.g. "https://instagram.com/yourhandle"
-  youtube: "",                            // e.g. "https://youtube.com/@yourchannel"
+  instagram: "https://www.instagram.com/narmadajalseva",   // PLACEHOLDER: change to the real handle once the account exists
+  youtube: "https://www.youtube.com/@narmadajalseva",       // PLACEHOLDER: change to the real channel once it exists
 
   // Sizes and prices (INR). "packed" is the packed weight in grams, used for the postage estimate.
   // Price includes the filling, the name label and the filling video. Postage is added separately.
