@@ -15,28 +15,33 @@ window.SITE = {
   email: "narmadajalseva@gmail.com",
 
   // UPI details for the payment QR. Use a business/merchant UPI id in the account holder's name.
-  upiId: "7354547757@ybl",                  // REPLACE
-  upiPayeeName: "Narmada Jal Seva",       // REPLACE with the exact account-holder name
+  // LEAVE upiId EMPTY ("") until you have the real one. Never type a made-up ID here: a made-up ID can
+  // belong to a real stranger, and customers' money would go to them. While it is empty the site shows no QR
+  // and tells the customer that payment details will be sent on WhatsApp.
+  upiId: "",
+  upiPayeeName: "",                       // the account-holder name exactly as the bank shows it
 
   instagram: "https://www.instagram.com/narmadajalseva",   // PLACEHOLDER: change to the real handle once the account exists
   youtube: "https://www.youtube.com/@narmadajalseva",       // PLACEHOLDER: change to the real channel once it exists
 
-  // Sizes and prices (INR). "packed" is the packed weight in grams, used for the postage estimate.
-  // Price includes the filling, the name label and the filling video. Postage is added separately.
+  // Sizes and prices (INR). FREE DELIVERY: the price is the full amount the customer pays, anywhere in India.
+  // It includes the filling, the name label, the video, packing and postage.
+  // "packed" is the packed weight in grams; it is only used to estimate your own postage cost.
   sizes: [
-    { id: "100",  label: "100 ml", labelHi: "100 मि.ली.", price: 151, packed: 220 },
-    { id: "250",  label: "250 ml", labelHi: "250 मि.ली.", price: 251, packed: 400 },
-    { id: "500",  label: "500 ml", labelHi: "500 मि.ली.", price: 351, packed: 700 },
-    { id: "1000", label: "1 litre", labelHi: "1 लीटर",    price: 501, packed: 1300 }
+    { id: "100",  label: "100 ml", labelHi: "100 मि.ली.", price: 249, packed: 220 },
+    { id: "250",  label: "250 ml", labelHi: "250 मि.ली.", price: 349, packed: 400 },
+    { id: "500",  label: "500 ml", labelHi: "500 मि.ली.", price: 449, packed: 700 },
+    { id: "1000", label: "1 litre", labelHi: "1 लीटर",    price: 599, packed: 1300 }
   ],
 
-  // Postage estimate by packed weight (grams -> INR, GST included). Based on India Post Speed Post parcel
-  // slabs. CHECK these at your post office and update: the customer pays what you write here.
+  // Postage estimate by packed weight (grams -> INR, GST included), India Post Speed Post parcel slabs.
+  // With free delivery this is YOUR cost, not the customer's. "days" is still shown to the customer.
   shipping: {
     MP:    { slabs: [[500, 90], [1000, 120]],  perExtraKg: 71,  days: "3–5" },
     OTHER: { slabs: [[500, 106], [1000, 169]], perExtraKg: 142, days: "5–8" }
   },
-  packingCharge: 30,                      // bottle, sealing, absorbent wrap, box
+  freeDelivery: true,                     // true = the customer pays only the price above. Set to false to charge packing and postage separately again.
+  packingCharge: 30,                      // only charged when freeDelivery is false
 
   // Videos shown in the "Watch" section. Paste YouTube links here (watch or shorts links both work).
   videos: [

@@ -87,7 +87,24 @@ details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:
 .vids{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.vids{grid-template-columns:1fr}}
 .vid{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#12303a;display:grid;place-items:center;color:#cfe3e8;text-align:center;padding:14px;font-size:15px}.vid iframe{width:100%;height:100%;border:0}
 footer{background:var(--deep);color:#cfe0e4;padding:34px 0;font-size:15px}footer a{color:#fff}
-.float{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+
+/* WhatsApp chat button: stays at the bottom right of the screen while the page scrolls */
+.wafab{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;text-decoration:none;
+  font:700 16px Mukta,sans-serif;border-radius:999px;padding:8px 20px 8px 8px;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:transform .15s}
+.wafab:hover{transform:translateY(-2px) scale(1.03)}
+.wafab .ic{position:relative;width:44px;height:44px;flex:none;display:block}
+.wafab .ic svg{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 0 0 2px #fff}
+.wafab .ic:before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(37,211,102,.7);animation:wapulse 2.2s ease-out infinite}
+@keyframes wapulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}100%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
+@media(max-width:620px){.wafab{right:14px;bottom:14px;padding:6px}.wafab .tx{display:none}.wafab .ic{width:50px;height:50px}}
+@media print{.wafab{display:none}}
+/* free delivery highlights */
+.free{display:inline-flex;align-items:center;gap:6px;background:#e9f6ee;color:#1f7a49;font-weight:700;border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.free:before{content:"✓";font-weight:700}
+.hero .free{background:#2f8f5b;color:#fff;font-size:16px;padding:8px 16px;margin:0 0 18px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.size .free{margin-top:8px}
+.sum .l.fr span:last-child{color:#7ee2a8;font-weight:700;letter-spacing:.04em}
+.trust .hl b{color:#7ee2a8}
 /* required fields: a star on the label, and a red outline with a message when something is missing */
 label.req:after{content:" *";color:var(--saffron);font-weight:700}
 .f.bad input,.f.bad select,.f.bad textarea{border-color:#b3261e;background:#fff6f5}
@@ -189,7 +206,8 @@ details{transition:border-color .2s,box-shadow .2s}details[open]{border-color:#9
   <div class="wrap">
     <div class="kicker herok" data-hi="ओंकारेश्वर से, माँ नर्मदा के तट से">From the banks of Maa Narmada at Omkareshwar</div>
     <h1 data-hi="आपके नाम से भरा हुआ पवित्र नर्मदा जल, आपके घर तक">Holy Narmada jal, filled in your name and brought to your door</h1>
-    <p data-hi="घाट पर हाथ से भरा गया जल। भरते समय का छोटा वीडियो आपको भेजा जाता है। बोतल पर आपका नाम, सीलबंद पैकिंग, और डाक से पूरे भारत में।">Filled by hand at the ghat. You get a short video of your jal being filled. Your name on the bottle, sealed packing, and posted anywhere in India.</p>
+    <p data-hi="घाट पर हाथ से भरा गया जल। भरते समय का छोटा वीडियो आपको भेजा जाता है। बोतल पर आपका नाम, सीलबंद पैकिंग, और पूरे भारत में मुफ़्त डिलीवरी।">Filled by hand at the ghat. You get a short video of your jal being filled. Your name on the bottle, sealed packing, and free delivery anywhere in India.</p>
+    <div class="free" data-hi="पूरे भारत में मुफ़्त डिलीवरी">Free delivery across India</div>
     <div class="cta"><a class="btn" href="#order" data-hi="जल मँगाएँ">Order your jal</a><a class="btn alt" href="#how" data-hi="कैसे होता है देखें">See how it works</a></div>
   </div>
   <div class="waves"><svg viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C200 20 400 100 600 60 S1000 20 1200 60 S1600 100 1800 60 S2200 20 2400 60 V120 H0Z"/></svg><svg viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C200 20 400 100 600 60 S1000 20 1200 60 S1600 100 1800 60 S2200 20 2400 60 V120 H0Z"/></svg><svg viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C200 20 400 100 600 60 S1000 20 1200 60 S1600 100 1800 60 S2200 20 2400 60 V120 H0Z"/></svg></div>
@@ -200,7 +218,7 @@ details{transition:border-color .2s,box-shadow .2s}details[open]{border-color:#9
   <div><b data-hi="हाथ से भरा">Filled by hand</b><span data-hi="आपके ऑर्डर के बाद, घाट पर">at the ghat, after you order</span></div>
   <div><b data-hi="आपका नाम">Your name</b><span data-hi="बोतल पर और वीडियो में">on the bottle and in the video</span></div>
   <div><b data-hi="वीडियो प्रमाण">Video proof</b><span data-hi="जल भरते समय का वीडियो">a clip of your jal being filled</span></div>
-  <div><b data-hi="पूरे भारत में">All India</b><span data-hi="स्पीड पोस्ट से, ट्रैकिंग नंबर के साथ">by Speed Post with a tracking number</span></div>
+  <div class="hl"><b data-hi="मुफ़्त डिलीवरी">Free delivery</b><span data-hi="पूरे भारत में, स्पीड पोस्ट से">anywhere in India, by Speed Post</span></div>
 </div></div>
 
 <section id="story"><div class="wrap story">
@@ -228,7 +246,7 @@ details{transition:border-color .2s,box-shadow .2s}details[open]{border-color:#9
 <section id="sizes"><div class="wrap">
   <div class="kicker" data-hi="आकार व मूल्य">Sizes and prices</div>
   <h2 data-hi="अपनी आवश्यकता के अनुसार चुनें">Choose what you need</h2>
-  <p class="lead" data-hi="मूल्य में जल भरना, नाम का लेबल और वीडियो शामिल है। डाक खर्च आपके शहर के अनुसार अलग से जुड़ता है।">The price includes the filling, the name label and the video. Postage is added according to your city.</p>
+  <p class="lead" data-hi="यही पूरा मूल्य है। इसमें जल भरना, नाम का लेबल, वीडियो, पैकिंग और पूरे भारत में डिलीवरी शामिल है। कोई अतिरिक्त शुल्क नहीं।">This is the full price. It includes the filling, the name label, the video, packing and delivery anywhere in India. Nothing extra to pay.</p>
   <div class="grid g4" id="sizeCards" style="margin-top:26px"></div>
 </div></section>
 
@@ -287,8 +305,9 @@ details{transition:border-color .2s,box-shadow .2s}details[open]{border-color:#9
     <aside class="sum">
       <h3 data-hi="आपका ऑर्डर">Your order</h3>
       <div class="l"><span id="sItem">—</span><span id="sPrice">—</span></div>
-      <div class="l"><span data-hi="पैकिंग">Packing</span><span id="sPack">—</span></div>
-      <div class="l"><span data-hi="डाक खर्च (अनुमान)">Postage (estimate)</span><span id="sShip">—</span></div>
+      <div class="l" id="rowPack"><span data-hi="पैकिंग">Packing</span><span id="sPack">—</span></div>
+      <div class="l" id="rowShip"><span data-hi="डाक खर्च (अनुमान)">Postage (estimate)</span><span id="sShip">—</span></div>
+      <div class="l fr" id="rowFree"><span data-hi="पैकिंग व डिलीवरी">Packing and delivery</span><span data-hi="मुफ़्त">FREE</span></div>
       <div class="l t"><span data-hi="कुल">Total</span><span id="sTotal">—</span></div>
       <p style="font-size:14.5px;opacity:.85;margin:12px 0 0" id="sEta"></p>
       <p class="lvlnote" data-hi="जैसे-जैसे आप फ़ॉर्म भरते हैं, जल का स्तर बढ़ता है।">The water rises as you fill in the form.</p>
@@ -300,10 +319,17 @@ details{transition:border-color .2s,box-shadow .2s}details[open]{border-color:#9
     <div class="grid g2">
       <div><p><b data-hi="चरण 1.">Step 1.</b> <span data-hi="नीचे का बटन दबाकर ऑर्डर व्हाट्सऐप पर भेजें।">Send the order to us on WhatsApp with the button below.</span></p>
         <a class="btn wa" id="waBtn" target="_blank" rel="noopener" data-hi="व्हाट्सऐप पर ऑर्डर भेजें">Send order on WhatsApp</a>
+        <div id="payOn">
         <p style="margin-top:18px"><b data-hi="चरण 2.">Step 2.</b> <span data-hi="क्यूआर स्कैन करके भुगतान करें, या इस यूपीआई आईडी पर भेजें:">Pay by scanning the QR, or send to this UPI ID:</span> <b id="upiTxt"></b></p>
+        <p><span data-hi="भुगतान से पहले जाँच लें कि ऐप में नाम यह दिखे:">Before paying, check that your app shows this name:</span> <b id="upiName"></b></p>
         <p><span data-hi="राशि">Amount</span>: <b id="amt"></b>. <span data-hi="भुगतान के बाद स्क्रीनशॉट व्हाट्सऐप पर भेज दें।">After paying, send the screenshot on WhatsApp.</span></p>
+        </div>
+        <div id="payOff" style="display:none">
+        <p style="margin-top:18px"><b data-hi="चरण 2.">Step 2.</b> <span data-hi="ऑर्डर भेजने के बाद हम व्हाट्सऐप पर भुगतान का विवरण भेजेंगे।">After you send the order, we will reply on WhatsApp with the payment details.</span></p>
+        <p><span data-hi="राशि">Amount</span>: <b id="amt2"></b>. <span data-hi="कृपया तब तक किसी को भुगतान न करें।">Please do not pay anyone until then.</span></p>
+        </div>
         <p style="color:var(--sub);font-size:15px" data-hi="भुगतान मिलने के बाद ही जल भरने जाया जाता है। ऑर्डर की स्थिति आप ऊपर के नंबर से कभी भी देख सकते हैं।">We go to fill the jal only after the payment arrives. You can check the status any time with the order number above.</p></div>
-      <div style="text-align:center"><div class="qr" id="qr"></div><div style="font-size:14px;color:var(--sub);margin-top:8px" data-hi="किसी भी यूपीआई ऐप से स्कैन करें">Scan with any UPI app</div></div>
+      <div style="text-align:center" id="qrBox"><div class="qr" id="qr"></div><div style="font-size:14px;color:var(--sub);margin-top:8px" data-hi="किसी भी यूपीआई ऐप से स्कैन करें">Scan with any UPI app</div></div>
     </div>
   </div>
 </div></section>
@@ -325,8 +351,11 @@ details{transition:border-color .2s,box-shadow .2s}details[open]{border-color:#9
 <section id="faq" style="background:#fff"><div class="wrap" style="max-width:820px">
   <div class="kicker" data-hi="प्रश्न">Questions</div><h2 data-hi="अक्सर पूछे जाने वाले प्रश्न">Frequently asked questions</h2>
   <details><summary data-hi="जल कहाँ से भरा जाता है?">Where is the jal filled?</summary><p data-hi="ओंकारेश्वर क्षेत्र में माँ नर्मदा के घाट से। घाट का नाम लेबल और वीडियो में बताया जाता है।">At a ghat on the Narmada in the Omkareshwar area. The ghat is named on the label and in the video.</p></details>
+  <details><summary data-hi="यह दूसरे नर्मदा जल से कैसे अलग है?">How is this different from other Narmada jal sold online?</summary><p data-hi="ऑनलाइन मिलने वाली सामान्य बोतल पहले से भरी हुई, स्टॉक से आती है। उस पर किसी का नाम नहीं होता और यह पता नहीं होता कि वह कब और किसने भरी। हमारे यहाँ जल आपके ऑर्डर के बाद भरा जाता है। घाट पर आपका नाम लिया जाता है, भरते समय का वीडियो आपको भेजा जाता है, बोतल पर आपका नाम, घाट और तारीख़ लिखी जाती है, और आप व्हाट्सऐप पर सीधे हमसे बात कर सकते हैं।">An ordinary bottle sold online is filled in advance and shipped from stock. It carries nobody's name, and you cannot know when it was filled or by whom. Ours is filled after you order. Your name is spoken at the ghat, you receive a video of the filling, the bottle carries your name, the ghat and the date, and you can talk to us directly on WhatsApp.</p></details>
+  <details><summary data-hi="शॉपिंग साइटों पर नर्मदा जल सस्ता मिलता है। आपका महँगा क्यों है?">Narmada jal is cheaper on shopping sites. Why does yours cost more?</summary><p data-hi="यह सही है कि केवल एक बोतल जल चाहिए तो वह कहीं और सस्ती मिल जाएगी। हमारे मूल्य में जल के साथ एक व्यक्तिगत सेवा शामिल है: आपके ऑर्डर के लिए घाट तक जाना, आपके नाम से हाथ से जल भरना, उसका वीडियो बनाकर भेजना, आपके नाम का लेबल लगाना, और सावधानी से पैक करके डाक से भेजना। पैकिंग और डिलीवरी का कोई अलग शुल्क नहीं है। हर बोतल अलग से, एक व्यक्ति के लिए तैयार होती है।">That is true: if you only need a bottle of jal, you will find it for less elsewhere. Our price covers a personal service along with the jal: going to the ghat for your order, filling it by hand in your name, recording and sending you the video, labelling it with your name, and packing it carefully for the post. Packing and delivery are included, with nothing added at the end. Each bottle is prepared separately, for one person.</p></details>
   <details><summary data-hi="कैसे पता चलेगा कि जल सच में नर्मदा का है?">How do I know it is really Narmada jal?</summary><p data-hi="आपको जल भरते समय का वीडियो मिलता है, जिसमें आपका नाम बोला जाता है और घाट दिखता है।">You receive a video of the filling, in which your name is spoken and the ghat is visible.</p></details>
   <details><summary data-hi="क्या यह जल पिया जा सकता है?">Can I drink this jal?</summary><p data-hi="नहीं। यह नदी का बिना उपचारित जल है और केवल पूजा के लिए है।">No. It is untreated river water and is meant for puja use only.</p></details>
+  <details><summary data-hi="क्या डिलीवरी का अलग शुल्क है?">Is there a delivery charge?</summary><p data-hi="नहीं। पूरे भारत में डिलीवरी मुफ़्त है। जो मूल्य दिखता है वही आप देते हैं: पैकिंग और डाक खर्च उसी में शामिल है।">No. Delivery is free anywhere in India. The price you see is all you pay: packing and postage are included.</p></details>
   <details><summary data-hi="कितने दिन में पहुँचेगा?">How long does delivery take?</summary><p data-hi="भुगतान के बाद जल सामान्यतः 1–2 दिन में भरा और डाक में दिया जाता है। मध्य प्रदेश में 3–5 दिन, बाक़ी भारत में 5–8 दिन लगते हैं।">After payment the jal is usually filled and posted within 1–2 days. Delivery takes about 3–5 days within Madhya Pradesh and 5–8 days elsewhere in India.</p></details>
   <details><summary data-hi="अगर बोतल रास्ते में लीक हो जाए या टूट जाए?">What if the bottle leaks or breaks on the way?</summary><p data-hi="पार्सल खोलते समय का फ़ोटो या वीडियो भेज दें। हम बिना अतिरिक्त शुल्क के दोबारा भेजेंगे।">Send us a photo or video taken while opening the parcel. We will send a replacement at no extra charge.</p></details>
   <details><summary data-hi="क्या विदेश में भेजते हैं?">Do you ship outside India?</summary><p data-hi="अभी केवल भारत में। विदेश के लिए व्हाट्सऐप पर पूछें।">Only within India for now. For other countries, ask us on WhatsApp.</p></details>
@@ -340,7 +369,7 @@ details{transition:border-color .2s,box-shadow .2s}details[open]{border-color:#9
   <div class="soc big" id="socBot"></div>
   <p style="opacity:.75;margin:14px 0 0" data-hi="नर्मदे हर। यह जल केवल पूजा के लिए है, पीने के लिए नहीं।">Narmade Har. This jal is for puja use only, not for drinking.</p>
 </div></footer>
-<a class="btn wa float" id="waFloat" target="_blank" rel="noopener" data-hi="व्हाट्सऐप">WhatsApp</a>
+<a class="wafab" id="waFloat" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><span class="ic"></span><span class="tx" data-hi="व्हाट्सऐप पर बात करें">Chat on WhatsApp</span></a>
 
 <script src="config.js"></script><script src="orders.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" onerror="void 0"></script>
@@ -367,6 +396,7 @@ details{transition:border-color .2s,box-shadow .2s}details[open]{border-color:#9
   var SOC=[['wa','WhatsApp',wa('Namaste, I want to know about Narmada jal.')],['ig','Instagram',S.instagram],['yt','YouTube',S.youtube]].filter(function(x){return x[2]});
   $('socTop').innerHTML=SOC.map(function(x){return '<a href="'+esc(x[2])+'" target="_blank" rel="noopener" title="'+x[1]+'" aria-label="'+x[1]+'">'+ICON[x[0]]+'</a>'}).join('');
   $('socBot').innerHTML=SOC.map(function(x){return '<a href="'+esc(x[2])+'" target="_blank" rel="noopener">'+ICON[x[0]].replace('id="igg"','id="igg2"').replace('url(#igg)','url(#igg2)')+x[1]+'</a>'}).join('');
+  $('waFloat').querySelector('.ic').innerHTML=ICON.wa;
   $('topTel').textContent='☎ '+S.phoneDisplay; $('topTel').href='tel:'+S.phoneDisplay.replace(/[^+\d]/g,'');
   $('waFloat').href=wa('Namaste, I want to know about Narmada jal.'); $('callLink').href=wa('Namaste, I would like to talk before ordering. A good time for me is: ');
   /* slideshow: uses photos from config when they exist, painted scenes when they do not */
@@ -378,7 +408,7 @@ details{transition:border-color .2s,box-shadow .2s}details[open]{border-color:#9
   capShow(); setInterval(function(){go((cur+1)%S.slides.length)},5500);
   var st=new Image(); st.onload=function(){ $('portrait').style.backgroundImage='url(images/story.jpg)'; $('portrait').style.backgroundPosition='center 18%'; $('portrait').innerHTML=''; }; st.src='images/story.jpg';
   /* sizes */
-  function sizes(){ $('sizeCards').innerHTML=S.sizes.map(function(z,i){ return '<div class="card size" data-id="'+z.id+'"><div class="bottle"><i style="height:'+(34+i*16)+'px;width:'+(26+i*6)+'px"><u></u></i></div><h3>'+esc(hi?z.labelHi:z.label)+'</h3><div class="p">'+rs(z.price)+'</div><small>'+(hi?'+ डाक खर्च':'+ postage')+'</small></div>'; }).join('');
+  function sizes(){ $('sizeCards').innerHTML=S.sizes.map(function(z,i){ return '<div class="card size" data-id="'+z.id+'"><div class="bottle"><i style="height:'+(34+i*16)+'px;width:'+(26+i*6)+'px"><u></u></i></div><h3>'+esc(hi?z.labelHi:z.label)+'</h3><div class="p">'+rs(z.price)+'</div><span class="free">'+(S.freeDelivery?(hi?'मुफ़्त डिलीवरी':'Free delivery'):(hi?'+ डाक खर्च':'+ postage'))+'</span></div>'; }).join('');
     [].forEach.call(document.querySelectorAll('.size'),function(c){ c.addEventListener('click',function(){ $('size').value=c.dataset.id; calc(); location.hash='#order'; }); }); markSize(); }
   function markSize(){ [].forEach.call(document.querySelectorAll('.size'),function(c){ c.classList.toggle('sel',c.dataset.id===$('size').value); }); }
   function fillSize(){ var v=$('size').value; $('size').innerHTML=S.sizes.map(function(z){return '<option value="'+z.id+'">'+esc(hi?z.labelHi:z.label)+' — '+rs(z.price)+'</option>'}).join(''); if(v)$('size').value=v; }
@@ -389,11 +419,12 @@ details{transition:border-color .2s,box-shadow .2s}details[open]{border-color:#9
     var zone=$('state').value==='Madhya Pradesh'?S.shipping.MP:S.shipping.OTHER, ship=null;
     zone.slabs.forEach(function(s){ if(ship===null&&w<=s[0]) ship=s[1]; });
     if(ship===null){ var last=zone.slabs[zone.slabs.length-1]; ship=last[1]+Math.ceil((w-last[0])/1000)*zone.perExtraKg; }
-    return {z:z,q:q,item:z.price*q,pack:S.packingCharge,ship:ship,total:z.price*q+S.packingCharge+ship,days:zone.days,known:!!$('state').value}; }
-  function calc(){ var o=quote(); $('sItem').textContent=(hi?o.z.labelHi:o.z.label)+' × '+o.q; $('sPrice').textContent=rs(o.item); $('sPack').textContent=rs(o.pack);
+    var free=!!S.freeDelivery, pack=free?0:S.packingCharge; if(free) ship=0;      // free delivery: the customer pays only the price of the jal
+    return {z:z,q:q,item:z.price*q,pack:pack,ship:ship,total:z.price*q+pack+ship,days:zone.days,known:free||!!$('state').value,free:free,state:!!$('state').value}; }
+  function calc(){ var o=quote(); $('rowPack').style.display=$('rowShip').style.display=o.free?'none':''; $('rowFree').style.display=o.free?'':'none'; $('sItem').textContent=(hi?o.z.labelHi:o.z.label)+' × '+o.q; $('sPrice').textContent=rs(o.item); $('sPack').textContent=rs(o.pack);
     $('sShip').textContent=o.known?rs(o.ship):(hi?'राज्य चुनें':'choose state'); $('sTotal').textContent=o.known?rs(o.total):rs(o.item+o.pack)+' +';
     markSize(); level();
-    $('sEta').textContent=o.known?(hi?'भुगतान के बाद लगभग '+o.days+' दिन में पहुँचता है।':'Arrives about '+o.days+' days after payment.'):''; }
+    $('sEta').textContent=o.state?(hi?'भुगतान के बाद लगभग '+o.days+' दिन में पहुँचता है।':'Arrives about '+o.days+' days after payment.'):''; }
   ['size','qty','state'].forEach(function(i){$(i).addEventListener('change',calc)});
   sizes(); fillSize(); calc();
   /* order: builds the WhatsApp message and the UPI QR; nothing is stored on any server */
@@ -420,10 +451,16 @@ details{transition:border-color .2s,box-shadow .2s}details[open]{border-color:#9
     var msg=['Namaste. New order: '+id,'', 'Jal: '+o.z.label+' x '+o.q,'Name: '+$('name').value.trim(),'Phone: '+$('phone').value.trim(),
       'Name for bottle and video: '+($('sankalp').value.trim()||$('name').value.trim()),'Occasion: '+($('occ').value.trim()||'-'),
       'Address: '+$('addr').value.trim()+', '+$('city').value.trim()+', '+$('state').value+' - '+$('pin').value.trim(),
-      'Video of filling: '+($('video').checked?'Yes':'No'),'', 'Jal '+rs(o.item)+' + packing '+rs(o.pack)+' + postage '+rs(o.ship)+' = TOTAL '+rs(o.total),'I will pay by UPI and send the screenshot.'].join('\n');
-    $('oid').textContent=id; $('waBtn').href=wa(msg); $('amt').textContent=rs(o.total); $('upiTxt').textContent=S.upiId;
-    var upi='upi://pay?pa='+encodeURIComponent(S.upiId)+'&pn='+encodeURIComponent(S.upiPayeeName)+'&am='+o.total+'&cu=INR&tn='+encodeURIComponent(id);
-    var q=$('qr'); q.innerHTML=''; if(window.QRCode){ new QRCode(q,{text:upi,width:190,height:190,correctLevel:QRCode.CorrectLevel.M}); } else { q.innerHTML='<a href="'+esc(upi)+'">'+esc(S.upiId)+'</a>'; }
+      'Video of filling: '+($('video').checked?'Yes':'No'),'', (o.free?'TOTAL '+rs(o.total)+' (free delivery)':'Jal '+rs(o.item)+' + packing '+rs(o.pack)+' + postage '+rs(o.ship)+' = TOTAL '+rs(o.total)),'I will pay by UPI and send the screenshot.'].join('\n');
+    // A QR is drawn only when a real UPI ID has been set in config.js. An empty or sample-looking ID never produces one.
+    var upiOk=/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(S.upiId||'') && !/^(yourname|example|test|name|your)/i.test(S.upiId) && !!(S.upiPayeeName||'').trim();
+    $('oid').textContent=id; $('waBtn').href=wa(upiOk?msg:msg.replace('I will pay by UPI and send the screenshot.','Please send me the payment details.'));
+    $('amt').textContent=rs(o.total); $('amt2').textContent=rs(o.total);
+    $('payOn').style.display=upiOk?'':'none'; $('payOff').style.display=upiOk?'none':''; $('qrBox').style.display=upiOk?'':'none';
+    var q=$('qr'); q.innerHTML='';
+    if(upiOk){ $('upiTxt').textContent=S.upiId; $('upiName').textContent=S.upiPayeeName;
+      var upi='upi://pay?pa='+encodeURIComponent(S.upiId)+'&pn='+encodeURIComponent(S.upiPayeeName)+'&am='+o.total+'&cu=INR&tn='+encodeURIComponent(id);
+      if(window.QRCode){ new QRCode(q,{text:upi,width:190,height:190,correctLevel:QRCode.CorrectLevel.M}); } else { q.innerHTML='<a href="'+esc(upi)+'">'+esc(S.upiId)+'</a>'; } }
     $('done').style.display='block'; $('tid').value=id; $('done').scrollIntoView({behavior:'smooth',block:'start'}); });
   /* ---------- water theme ---------- */
   var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
