@@ -15,7 +15,7 @@ window.SITE = {
   email: "narmadajalseva@gmail.com",
 
   // UPI details for the payment QR. Use a business/merchant UPI id in the account holder's name.
-  upiId: "yourname@upi",                  // REPLACE
+  upiId: "7354547757@ybl",                  // REPLACE
   upiPayeeName: "Narmada Jal Seva",       // REPLACE with the exact account-holder name
 
   instagram: "https://www.instagram.com/narmadajalseva",   // PLACEHOLDER: change to the real handle once the account exists
