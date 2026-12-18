@@ -18,8 +18,8 @@ window.SITE = {
   // LEAVE upiId EMPTY ("") until you have the real one. Never type a made-up ID here: a made-up ID can
   // belong to a real stranger, and customers' money would go to them. While it is empty the site shows no QR
   // and tells the customer that payment details will be sent on WhatsApp.
-  upiId: "",
-  upiPayeeName: "",                       // the account-holder name exactly as the bank shows it
+  upiId: "7354547757@ybl",
+  upiPayeeName: "Rajkumar Malviya",                       // the account-holder name exactly as the bank shows it
 
   instagram: "https://www.instagram.com/narmadajalseva",   // PLACEHOLDER: change to the real handle once the account exists
   youtube: "https://www.youtube.com/@narmadajalseva",       // PLACEHOLDER: change to the real channel once it exists
