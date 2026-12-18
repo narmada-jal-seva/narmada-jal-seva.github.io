@@ -19,7 +19,7 @@ window.SITE = {
   // belong to a real stranger, and customers' money would go to them. While it is empty the site shows no QR
   // and tells the customer that payment details will be sent on WhatsApp.
   upiId: "7354547757@ybl",
-  upiPayeeName: "Rajkumar Malviya",                       // the account-holder name exactly as the bank shows it
+  upiPayeeName: "Rajkumar Malviya",   // the account-holder name exactly as the UPI app shows it when the QR is scanned
 
   instagram: "https://www.instagram.com/narmadajalseva",   // PLACEHOLDER: change to the real handle once the account exists
   youtube: "https://www.youtube.com/@narmadajalseva",       // PLACEHOLDER: change to the real channel once it exists

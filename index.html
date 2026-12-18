@@ -372,7 +372,8 @@ details{transition:border-color .2s,box-shadow .2s}details[open]{border-color:#9
 <a class="wafab" id="waFloat" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><span class="ic"></span><span class="tx" data-hi="व्हाट्सऐप पर बात करें">Chat on WhatsApp</span></a>
 
 <script src="config.js"></script><script src="orders.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" onerror="void 0"></script>
+<!-- QR code library (qrcodejs 1.0.0, MIT licence), served from this site so the payment QR does not depend on another server -->
+<script src="qrcode.min.js" onerror="void 0"></script>
 <script>
 (function(){
   var S=window.SITE, $=function(i){return document.getElementById(i)}, hi=false;
