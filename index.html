@@ -98,6 +98,8 @@ footer{background:var(--deep);color:#cfe0e4;padding:34px 0;font-size:15px}footer
 @keyframes wapulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}100%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
 @media(max-width:620px){.wafab{right:14px;bottom:14px;padding:6px}.wafab .tx{display:none}.wafab .ic{width:50px;height:50px}}
 @media print{.wafab{display:none}}
+.f .tip{font-size:13px;color:var(--sub);margin-top:4px}.f.bad .tip{display:none}
+#mailNote{display:none;margin-top:10px}
 /* free delivery highlights */
 .free{display:inline-flex;align-items:center;gap:6px;background:#e9f6ee;color:#1f7a49;font-weight:700;border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
 .free:before{content:"✓";font-weight:700}
@@ -286,6 +288,9 @@ details{transition:border-color .2s,box-shadow .2s}details[open]{border-color:#9
         <div class="f"><label class="req" for="name" data-hi="आपका नाम">Your name</label><input id="name" required autocomplete="name"></div>
         <div class="f"><label class="req" for="phone" data-hi="व्हाट्सऐप नंबर">WhatsApp number</label><input id="phone" required inputmode="tel" autocomplete="tel" placeholder="98xxxxxxxx"></div>
       </div>
+      <div class="f"><label for="cemail" data-hi="ईमेल (वैकल्पिक)">Email (optional)</label><input id="cemail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
+        <div class="tip" data-hi="ईमेल देने पर ऑर्डर की एक प्रति आपको ईमेल से भेजी जाएगी।">If you add your email, we will send you a copy of your order.</div></div>
+      <input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div class="f"><label for="sankalp" data-hi="बोतल पर और वीडियो में किसका नाम हो">Name to put on the bottle and say in the video</label><input id="sankalp" placeholder="e.g. Gaurav Kumar and family"></div>
       <div class="f"><label class="req" for="addr" data-hi="पूरा पता">Full address</label><textarea id="addr" rows="2" required autocomplete="street-address"></textarea></div>
       <div class="row">
@@ -315,6 +320,7 @@ details{transition:border-color .2s,box-shadow .2s}details[open]{border-color:#9
   </div>
   <div id="done" class="card" style="margin-top:6px">
     <span class="pill" data-hi="ऑर्डर तैयार है">Order ready</span>
+    <div class="note" id="mailNote"></div>
     <h3 style="margin-top:12px"><span data-hi="आपका ऑर्डर नंबर">Your order number</span>: <span id="oid"></span></h3>
     <div class="grid g2">
       <div><p><b data-hi="चरण 1.">Step 1.</b> <span data-hi="नीचे का बटन दबाकर ऑर्डर व्हाट्सऐप पर भेजें।">Send the order to us on WhatsApp with the button below.</span></p>
@@ -436,7 +442,8 @@ details{transition:border-color .2s,box-shadow .2s}details[open]{border-color:#9
     ['addr',  function(v){return v.trim().length>=8}, 'Please enter the full address (house, street, area).', 'कृपया पूरा पता लिखें (मकान, गली, क्षेत्र)।'],
     ['city',  function(v){return v.trim().length>=2}, 'Please enter the city.', 'कृपया शहर लिखें।'],
     ['state', function(v){return !!v}, 'Please choose the state.', 'कृपया राज्य चुनें।'],
-    ['pin',   function(v){return /^[1-9]\d{5}$/.test(v.trim())}, 'Please enter the 6-digit PIN code.', 'कृपया 6 अंकों का पिन कोड लिखें।']
+    ['pin',   function(v){return /^[1-9]\d{5}$/.test(v.trim())}, 'Please enter the 6-digit PIN code.', 'कृपया 6 अंकों का पिन कोड लिखें।'],
+    ['cemail',function(v){v=v.trim(); return !v||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)}, 'This email address does not look right. Correct it, or leave it empty.', 'यह ईमेल पता सही नहीं लगता। इसे ठीक करें या खाली छोड़ दें।']
   ];
   function mark(id,ok,msg){ var box=$(id).closest('.f'), w=box.querySelector('.why'); if(!w){ w=document.createElement('div'); w.className='why'; box.appendChild(w); }
     box.classList.toggle('bad',!ok); w.textContent=ok?'':msg; }
@@ -449,7 +456,7 @@ details{transition:border-color .2s,box-shadow .2s}details[open]{border-color:#9
   $('form').addEventListener('submit',function(e){ e.preventDefault(); var er=$('err'), first=check(); er.style.display='none';
     if(first){ er.textContent=hi?'कृपया लाल रंग में दिखाई गई जानकारी पूरी करें।':'Please complete the items marked in red.'; er.style.display='block'; first.focus(); first.scrollIntoView({behavior:'smooth',block:'center'}); return; }
     var o=quote(), d=new Date(), id='NJ-'+String(d.getFullYear()).slice(2)+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'-'+Math.floor(1000+Math.random()*9000);
-    var msg=['Namaste. New order: '+id,'', 'Jal: '+o.z.label+' x '+o.q,'Name: '+$('name').value.trim(),'Phone: '+$('phone').value.trim(),
+    var msg=['Namaste. New order: '+id,'', 'Jal: '+o.z.label+' x '+o.q,'Name: '+$('name').value.trim(),'Phone: '+$('phone').value.trim(),'Email: '+($('cemail').value.trim()||'-'),
       'Name for bottle and video: '+($('sankalp').value.trim()||$('name').value.trim()),'Occasion: '+($('occ').value.trim()||'-'),
       'Address: '+$('addr').value.trim()+', '+$('city').value.trim()+', '+$('state').value+' - '+$('pin').value.trim(),
       'Video of filling: '+($('video').checked?'Yes':'No'),'', (o.free?'TOTAL '+rs(o.total)+' (free delivery)':'Jal '+rs(o.item)+' + packing '+rs(o.pack)+' + postage '+rs(o.ship)+' = TOTAL '+rs(o.total)),'I will pay by UPI and send the screenshot.'].join('\n');
@@ -462,6 +469,16 @@ details{transition:border-color .2s,box-shadow .2s}details[open]{border-color:#9
     if(upiOk){ $('upiTxt').textContent=S.upiId; $('upiName').textContent=S.upiPayeeName;
       var upi='upi://pay?pa='+encodeURIComponent(S.upiId)+'&pn='+encodeURIComponent(S.upiPayeeName)+'&am='+o.total+'&cu=INR&tn='+encodeURIComponent(id);
       if(window.QRCode){ new QRCode(q,{text:upi,width:190,height:190,correctLevel:QRCode.CorrectLevel.M}); } else { q.innerHTML='<a href="'+esc(upi)+'">'+esc(S.upiId)+'</a>'; } }
+    /* email copy and order register: sent to the Apps Script address in config.js, if one is set. The page cannot read the
+       reply (the browser hides it), so the note says "is being sent". WhatsApp remains the way the order reaches us. */
+    var cem=$('cemail').value.trim(), mn=$('mailNote'); mn.style.display='none';
+    if(S.orderEndpoint){
+      var payload={id:id,size:o.z.label,qty:String(o.q),total:String(o.total),name:$('name').value.trim(),phone:$('phone').value.trim(),email:cem,
+        bottleName:$('sankalp').value.trim(),occasion:$('occ').value.trim(),address:$('addr').value.trim(),city:$('city').value.trim(),state:$('state').value,pin:$('pin').value.trim(),
+        video:$('video').checked?'yes':'no',lang:hi?'hi':'en',upiId:upiOk?S.upiId:'',payee:upiOk?S.upiPayeeName:'',site:location.origin+location.pathname,website:$('website').value};
+      try{ fetch(S.orderEndpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).catch(function(){}); }catch(err){}
+      if(cem){ mn.style.display='block'; mn.textContent=(hi?'ऑर्डर की एक प्रति इस पते पर भेजी जा रही है: ':'A copy of this order is being emailed to ')+cem+(hi?'। कुछ मिनट में न मिले तो स्पैम फ़ोल्डर देखें।':'. If it has not arrived in a few minutes, check your spam folder.'); }
+    }
     $('done').style.display='block'; $('tid').value=id; $('done').scrollIntoView({behavior:'smooth',block:'start'}); });
   /* ---------- water theme ---------- */
   var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -14,6 +14,10 @@ window.SITE = {
   phoneDisplay: "+91 73545 47757",
   email: "narmadajalseva@gmail.com",
 
+  // Order emails and the order register. Paste the Google Apps Script "Web app URL" here (see order_email/SETUP.md).
+  // While this is empty, the site sends no emails and works by WhatsApp only.
+  orderEndpoint: "",
+
   // UPI details for the payment QR. Use a business/merchant UPI id in the account holder's name.
   // LEAVE upiId EMPTY ("") until you have the real one. Never type a made-up ID here: a made-up ID can
   // belong to a real stranger, and customers' money would go to them. While it is empty the site shows no QR
