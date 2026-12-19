@@ -16,7 +16,7 @@ window.SITE = {
 
   // Order emails and the order register. Paste the Google Apps Script "Web app URL" here (see order_email/SETUP.md).
   // While this is empty, the site sends no emails and works by WhatsApp only.
-  orderEndpoint: "",
+  orderEndpoint: "https://script.google.com/macros/s/AKfycbwLkHBDVsnT7Y9vCMGiWaus0Roc7YvJaxmzgpjiFDgaOBqnbUUw2L9_DijQGyEqDWvL/exec",
 
   // UPI details for the payment QR. Use a business/merchant UPI id in the account holder's name.
   // LEAVE upiId EMPTY ("") until you have the real one. Never type a made-up ID here: a made-up ID can
